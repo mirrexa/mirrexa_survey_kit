@@ -25,21 +25,26 @@ Map<String, dynamic> _$StepResultToJson<T>(
   StepResult<T> instance,
   Object? Function(T value) toJsonT,
 ) {
+  final dynamic resultValue = instance.result;
+  final dynamic encodedResult;
+
+  if (resultValue is Enum) {
+    encodedResult = resultValue.name;
+  } else {
+    encodedResult = _$nullableGenericToJson(instance.result, toJsonT);
+  }
+
   final val = <String, dynamic>{
     'id': instance.id,
-    'step': instance.step,
-    'result': _$nullableGenericToJson(instance.result, toJsonT),
+    'step': instance.step.toJson(),
+    'result': encodedResult,
     'startTime': const CustomDateTimeConverter().toJson(instance.startTime),
     'endTime': const CustomDateTimeConverter().toJson(instance.endTime),
   };
 
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
+  if (instance.valueIdentifier != null) {
+    val['valueIdentifier'] = instance.valueIdentifier;
   }
-
-  writeNotNull('valueIdentifier', instance.valueIdentifier);
   return val;
 }
 

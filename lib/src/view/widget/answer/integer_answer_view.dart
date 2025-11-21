@@ -66,6 +66,7 @@ class _IntegerAnswerViewState extends State<IntegerAnswerView>
               textInputAction: TextInputAction.next,
               autofocus: true,
               decoration: textFieldInputDecoration(
+                context,
                 hint: _integerAnswerFormat.hint,
               ),
               controller: _controller,

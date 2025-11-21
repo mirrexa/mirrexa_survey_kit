@@ -58,6 +58,7 @@ class _StepViewState extends State<StepView> {
                           ),
                         ),
                         if (widget.answerView != null) widget.answerView!,
+                        const SizedBox(height: 12),
                         AnimatedBuilder(
                           animation: questionAnswer.isValid,
                           builder: (context, child) {

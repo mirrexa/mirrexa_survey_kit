@@ -1,3 +1,4 @@
+import 'package:survey_kit/src/model/answer/boolean_answer_format.dart';
 import 'package:survey_kit/src/model/result/step_result.dart';
 import 'package:survey_kit/src/navigator/rules/navigation_rule.dart';
 
@@ -12,7 +13,12 @@ class ConditionalNavigationRule implements NavigationRule {
     return ConditionalNavigationRule(
       resultToStepIdentifierMapper: (results, input) {
         for (final MapEntry entry in inputValues.entries) {
-          if (entry.key == input) {
+          if (entry.key == 'true' && input?.result == BooleanResult.positive) {
+            return entry.value as String;
+          } else if (entry.key == 'false' &&
+              input?.result == BooleanResult.negative) {
+            return entry.value as String;
+          } else if (entry.key == input?.result) {
             return entry.value as String;
           }
         }
